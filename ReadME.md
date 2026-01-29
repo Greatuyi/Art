@@ -18,7 +18,7 @@ A powerful and efficient tool for encoding and decoding text-based ASCII art usi
 - [API Reference](#-api-reference)
 - [Examples](#-examples)
 - [Contributing](#-contributing)
-- [License](#-license)
+
 
 ## 🌟 Overview
 
@@ -368,9 +368,6 @@ Contributions are welcome! Here's how you can help:
 - Ensure code is properly formatted (`go fmt`)
 - Run tests before submitting (`go test ./...`)
 
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## 🙏 Acknowledgments
 
