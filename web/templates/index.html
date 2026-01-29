@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Title}}</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>Art decoder</h1>
+                <div class="status-indicator {{.StatusClass}}" aria-label="Status indicator">
+                    <span class="status-symbol" aria-hidden="true">ⓘ</span>
+                    <span class="status-tooltip" role="tooltip">{{.StatusText}}</span>
+                </div>
+            </div>
+        </header>
+
+        <nav class="tabs" aria-label="Conversion modes">
+            <a href="/decode" class="{{if eq .Operation `decode`}}active{{end}}" aria-current="{{if eq .Operation `decode`}}page{{end}}">Decoder</a>
+            <a href="/encode" class="{{if eq .Operation `encode`}}active{{end}}" aria-current="{{if eq .Operation `encode`}}page{{end}}">Encoder</a>
+        </nav>
+
+        <main class="content">
+            <form method="POST" action="/{{.Operation}}">
+                <div class="form-group">
+                
+                    <textarea 
+                        id="inputText" 
+                        name="inputText" 
+                        rows="8" 
+                        placeholder="Paste your {{if eq .Operation `decode`}}text{{else}}text{{end}} here..."
+                        required>{{.InputText}}</textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn primary">
+                        {{if eq .Operation `decode`}}Decode{{else}}Encode{{end}}
+                    </button>
+                </div>
+            </form>
+
+            {{if .Content}}
+            <section class="result-box" aria-live="polite">
+                <h2 class="visually-hidden">Conversion Result</h2>
+                <div class="result-content">
+                    <pre><code>{{.Content}}</code></pre>
+                </div>
+            </section>
+            {{end}}
+        </main>
+    </div>
+</body>
+</html>
